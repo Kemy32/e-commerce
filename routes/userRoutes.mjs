@@ -5,7 +5,7 @@ import {
   userValidationRules,
   updateUserValidationRules,
 } from "../middlewares/UserValidation.mjs";
-import validationResults from "../middlewares/validationResult.mjs";
+import validationResults from "../middlewares/validationResults.mjs";
 
 router.get("/", userController.getAllUsers);
 router.get("/id/:id", userController.getUserById);

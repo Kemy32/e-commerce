@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import bodyParser from "body-parser";
+
 import userRoutes from "./routes/userRoutes.mjs";
 import productRoutes from "./routes/productRoutes.mjs";
 import orderRoutes from "./routes/orderRoutes.mjs";
@@ -14,12 +15,12 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 const port = process.env.PORT || 3001;
-const mongoUrl = process.env.MONGO_URI;
+const mongoUri = process.env.MONGO_URI;
 
 async function startServer() {
   try {
     console.log("Connecting to the database...");
-    await mongoose.connect(mongoUrl);
+    await mongoose.connect(mongoUri);
     console.log("Connected to the database!");
     app.listen(port, () => {
       console.log(`Server running at port: ${port}!`);
